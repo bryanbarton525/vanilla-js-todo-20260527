@@ -1,26 +1,36 @@
-# Todo App
+# Minimal Todo App
 
-## Local Setup
+This repository contains a simple single‑page todo application built with vanilla HTML, CSS, and JavaScript.
 
-1. **Install dependencies**
+## How to Run Locally
+
+1. **Clone the repository** (if you haven’t already):
    ```bash
-   pnpm install
+   git clone https://example.com/your-repo.git
+   cd your-repo
    ```
 
-2. **Start the development server**
+2. **Open the app**
+   The app is a static file, so you can open it directly in a browser:
    ```bash
-   pnpm dev
+   open index.html   # macOS
+   xdg-open index.html   # Linux
+   start index.html   # Windows
    ```
 
-3. Open your browser at [http://localhost:3000](http://localhost:3000) to view the app.
+   Alternatively, you can start a simple HTTP server with Python:
+   ```bash
+   python3 -m http.server 8000
+   ```
+   and then navigate to `http://localhost:8000`.
 
-## Usage
+3. **Interact**
+   - Add a todo by typing into the input field and pressing **Enter** or clicking the **Add** button.
+   - Mark a todo as complete by clicking the checkbox.
+   - Delete a todo by clicking the **Delete** button next to it.
 
-- Type a task into the input field and click **Add**.
-- Click the **✓** button to toggle completion.
-- Click the **✕** button to delete the task.
+The application does not persist data between page reloads; all todos are stored in memory.
 
-## Notes
+---
 
-- The app is a minimal single‑page Todo application built with vanilla JS.
-- No backend persistence; all data lives in the browser memory.
+Enjoy experimenting with the minimal todo logic!
