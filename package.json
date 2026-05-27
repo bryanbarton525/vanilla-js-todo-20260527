@@ -1,9 +1,9 @@
 {
   "name": "todo-app",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node server.js",
-    "test": "echo \"No tests defined\""
+    "test": "echo \"No tests required for vanilla JS app\"",
+    "build": "echo \"Build script for vanilla JS app\""
   }
 }
