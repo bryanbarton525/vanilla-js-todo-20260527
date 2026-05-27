@@ -281,3 +281,17 @@ The remediation tasks focus on resolving implementation defects and validation/e
 - [styles.css] The styles.css file (Artifact 13) is minimal and does not match the expected structure from the remediation tasks. The remediation tasks expected a more comprehensive CSS file that aligns with the HTML structure and functionality.: Update styles.css to align with the expected structure and functionality from the remediation tasks.
 - [index.html] The index.html file (Artifact 18) does not match the expected structure from the remediation tasks. The expected structure should include the correct IDs and elements as per the remediation tasks.: Update index.html to align with the expected structure and functionality from the remediation tasks.
 
+---
+
+## Remediation Cycle 3 — Architect
+
+**Current overview:** This design addresses the QA blocking issue by ensuring all code changes are committed and pushed to the repository before proceeding. The todo app will be built as a single-page application with vanilla JavaScript, HTML, and CSS, leveraging local storage for persistence. The design includes a structured commit workflow to ensure all artifacts are properly version-controlled.
+
+### Remediation Tasks
+
+| ID | Specialty | Title | Depends On | Description |
+|---|---|---|---|---|
+| b825c6dc | backend |  | - | Rewrite /var/lib/go-orca/workspaces/3b1f9a0d-7718-460b-a157-7b3e54992522/package.json as strict JSON. Remove every leading comment line (lines starting with // or /*). Ensure the file starts with { and includes a 'build' script. The updated package.json should be: ```json { "name": "todo-app", "version": "1.0.0", "private": true, "scripts": { "test": "echo \"No tests required for vanilla JS app\"", "build": "echo \"Build script for vanilla JS app\"" } } ``` |
+| 4c60d382 | backend | Rewrite package.json to strict JSON with correct scripts | - | Rewrite package.json to strict JSON format without comments. Include only 'test' and 'build' scripts. Ensure the file starts with { and includes the required scripts: `test` and `build`. |
+| c3bfbbf9 | frontend | Validate and correct index.html structure | - | Ensure index.html uses correct IDs and elements as per the remediation tasks. Align with the expected structure and functionality from the remediation tasks. |
+
