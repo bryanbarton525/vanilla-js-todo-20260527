@@ -1,6 +1,3 @@
-
-// package.json
-// This file follows strict JSON format as required by pnpm/npm
 {
   "name": "todo-app",
   "version": "1.0.0",
