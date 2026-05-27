@@ -1,45 +1,29 @@
-(() => {
-  const STORAGE_KEY = 'todos';
+const todoInput = document.getElementById('todoInput');
+const addBtn = document.getElementById('addBtn');
+const todoList = document.getElementById('todoList');
 
-  function loadTodos() {
-    const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
-  }
+function createTodoElement(text) {
+  const li = document.createElement('li');
+  const span = document.createElement('span');
+  span.textContent = text;
 
-  function saveTodos(todos) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-  }
+  const completeBtn = document.createElement('button');
+  completeBtn.textContent = '✓';
+  completeBtn.onclick = () => li.classList.toggle('completed');
 
-  function addTodo(text) {
-    const todos = loadTodos();
-    const todo = { id: Date.now(), text, completed: false };
-    todos.push(todo);
-    saveTodos(todos);
-    return todo;
-  }
+  const deleteBtn = document.createElement('button');
+  deleteBtn.textContent = '✕';
+  deleteBtn.onclick = () => todoList.removeChild(li);
 
-  function toggleComplete(id) {
-    const todos = loadTodos();
-    const idx = todos.findIndex(t => t.id === id);
-    if (idx !== -1) {
-      todos[idx].completed = !todos[idx].completed;
-      saveTodos(todos);
-      return todos[idx];
-    }
-    return null;
-  }
+  li.appendChild(span);
+  li.appendChild(completeBtn);
+  li.appendChild(deleteBtn);
+  return li;
+}
 
-  function deleteTodo(id) {
-    let todos = loadTodos();
-    const prevLength = todos.length;
-    todos = todos.filter(t => t.id !== id);
-    if (todos.length !== prevLength) {
-      saveTodos(todos);
-      return true;
-    }
-    return false;
-  }
-
-  // Expose API to global scope for demo/testing
-  window.todoApp = { addTodo, toggleComplete, deleteTodo, loadTodos };
-})();
+addBtn.onclick = () => {
+  const text = todoInput.value.trim();
+  if (!text) return;
+  todoList.appendChild(createTodoElement(text));
+  todoInput.value = '';
+};
