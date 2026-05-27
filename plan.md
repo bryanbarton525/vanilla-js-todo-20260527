@@ -49,3 +49,16 @@ A functional todo app with local storage persistence, committed and pushed to th
 | e4a5005c | ops | Push committed changes to the remote repository | 32acf92e | Produce artifact kind `git_push`, name `git_push`. Push the committed changes to the remote repository. This task depends on the successful completion of the git commit task to ensure all changes are version-controlled and accessible. |
 | 2edcd0a3 | writer | Create README.md with local setup instructions | e4a5005c | Produce artifact kind `markdown`, name `README.md`. Write a README with clear instructions for opening the app locally. Include steps to open the `index.html` file in a browser and any other relevant setup details. Ensure the README is concise and easy to follow. |
 
+---
+
+## Remediation Cycle 1 — Architect
+
+**Current overview:** This design addresses the QA blocking issue by ensuring all code changes are committed and pushed to the repository before proceeding. The todo app will be built as a single-page application with vanilla JavaScript, HTML, and CSS, leveraging local storage for persistence. The design includes a structured commit workflow to ensure all artifacts are properly version-controlled.
+
+### Remediation Tasks
+
+| ID | Specialty | Title | Depends On | Description |
+|---|---|---|---|---|
+| 3487eae6 | ops | Create minimal package.json for Node.js toolchain | - | Produce artifact kind `json`, name `package.json`. Create a minimal package.json file with the following structure:  ```json {   "name": "todo-app",   "version": "1.0.0",   "private": true,   "scripts": {     "test": "echo "No tests required for vanilla JS app""   } } ```  This file must be written to the workspace root (`/var/lib/go-orca/workspaces/3b1f9a0d-7718-460b-a157-7b3e54992522/package.json`). Ensure the file is strict JSON with no comments or prose prefixes. This task is a prerequisite for all subsequent Node.js toolchain operations. |
+| 24ac9d3f | ops | Re-run git checkpoint to capture package.json | 3487eae6 | Produce artifact kind `git_commit`, name `git_checkpoint`. Commit the newly created `package.json` file to the repository. This ensures the file is version-controlled and available for subsequent tasks. The commit message should be: 'Add package.json for Node.js toolchain support'. |
+
