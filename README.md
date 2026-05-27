@@ -1,37 +1,50 @@
 # Todo App
 
-A minimal single‑page application that demonstrates CRUD operations on a list of todos.
+This repository contains a minimal single‑page todo application written with vanilla
+HTML, CSS, and JavaScript. The app is intentionally small to demonstrate how
+plain‑JavaScript can be structured in a modular, testable way.
 
-## Getting Started
+## Local Development
 
-1. **Clone the repository** and navigate to the project root.
-2. **Serve the files**:
+1. **Install dependencies**
    ```bash
-   npx http-server . -p 8000
+   pnpm install
    ```
-   Or use any static‑file server of your choice.
-3. **Open your browser** and visit `http://localhost:8000`.
 
-The application runs entirely in the browser and stores the todo list in the browser's `localStorage`.
+2. **Run the dev server** (the app is served via a simple static file server
+   in this example)
+   ```bash
+   pnpm dev
+   ```
 
----
+3. Open your browser to the URL printed by the dev server (usually
+   `http://localhost:3000`).
 
-### Features
+## Production Build
 
-- **Add** a todo by typing in the input field and clicking **Add**.
-- **Toggle** completion by clicking on the todo text.
-- **Delete** a todo using the delete button next to each item.
+The project uses a minimal build step that simply copies the static assets to a
+`dist/` folder. Run:
 
----
+```bash
+pnpm build
+```
 
-### Implementation Details
+The `dist/` directory contains a ready‑to‑serve version of the app.
 
-- Vanilla JavaScript with no frameworks.
-- CSS is scoped to the `.todo-app` container.
-- Local storage key is `todos`.
+## Architecture
 
----
+- **index.html** – The main entry point.
+- **styles.css** – Minimal CSS with only selectors used by the HTML.
+- **script.js** – All logic is split into pure functions for loading, saving,
+  and rendering todos. No IIFE; everything is top‑level or wrapped in
+  an `init()` that is called on `DOMContentLoaded`.
+- **package.json** – Contains only required scripts and is strict JSON.
 
-### License
+## Testing
 
-MIT
+The code is designed for unit testing. A test harness can import the
+functions from `script.js` and exercise them with a fake DOM if needed.
+
+## License
+
+MIT © 2026

@@ -1,9 +1,13 @@
+
+// package.json
+// This file follows strict JSON format as required by pnpm/npm
 {
   "name": "todo-app",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "echo \"No tests required for vanilla JS app\"",
-    "build": "echo \"Build script for vanilla JS app\""
+    "dev": "pnpm dev",
+    "build": "pnpm build",
+    "start": "pnpm start"
   }
 }
