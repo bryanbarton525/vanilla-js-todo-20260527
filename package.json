@@ -1,14 +1,1 @@
-{
-  "name": "todo-app",
-  "version": "1.0.0",
-  "description": "Minimal todo app",
-  "main": "index.js",
-  "scripts": {
-    "dev": "node index.js",
-    "start": "node index.js",
-    "test": "echo \"No tests\""
-  },
-  "author": "",
-  "license": "ISC",
-  "dependencies": {}
-}
+{"name":"todo-app","version":"1.0.0","private":true,"scripts":{"test":"echo \"No tests required for vanilla JS app\"","build":"echo \"Build script for vanilla JS app\""}}
