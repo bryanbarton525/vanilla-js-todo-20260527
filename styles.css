@@ -1,32 +1,57 @@
-body {
+# Todo App Styles
+#
+# The following styles target only the elements present in index.html:
+#   • #todoApp
+#   • #todoForm
+#   • #todoInput
+#   • #todoList and its <li> items
+#
+# Unused rules and legacy selectors have been removed to reduce CSS bloat.
+
+# Layout and typography
+#
+# The main container is centered with a fixed width and comfortable spacing.
+#
+# Using a simple system font stack for readability.
+
+#todoApp {
+  max-width: 400px;
+  margin: 2rem auto;
   font-family: Arial, sans-serif;
-  margin: 2rem;
 }
 
-h1 {
-  text-align: center;
+#todoForm {
+  display: flex;
+  gap: 0.5rem;
 }
 
 #todoInput {
-  width: 70%;
+  flex: 1;
   padding: 0.5rem;
 }
 
-#addBtn {
-  padding: 0.5rem 1rem;
-}
-
-ul {
+#todoList {
   list-style: none;
   padding: 0;
+  margin-top: 1rem;
 }
 
-li {
+#todoList li {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #ddd;
 }
 
-li.completed span {
+#todoList li.completed span {
   text-decoration: line-through;
+  color: #777;
+}
+
+button.delete {
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
 }

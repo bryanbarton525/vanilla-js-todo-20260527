@@ -1,1 +1,71 @@
-(function () {\n  "use strict";\n\n  const STORAGE_KEY = "todos";\n  const form = document.getElementById("todo-form");\n  const input = document.getElementById("todo-input");\n  const list = document.getElementById("todo-list");\n\n  let todos = [];\n\n  function load() {\n    const stored = localStorage.getItem(STORAGE_KEY);\n    todos = stored ? JSON.parse(stored) : [];\n    render();\n  }\n\n  function save() {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));\n  }\n\n  function render() {\n    list.innerHTML = "";\n    todos.forEach((t) => {\n      const li = document.createElement("li");\n      li.className = "todo-item";\n      li.setAttribute("data-id", t.id);\n\n      const checkbox = document.createElement("input");\n      checkbox.type = "checkbox";\n      checkbox.checked = t.completed;\n      checkbox.className = "todo-toggle";\n      checkbox.setAttribute("aria-label", "Toggle completed");\n      checkbox.addEventListener("change", () => toggle(t.id));\n\n      const span = document.createElement("span");\n      span.textContent = t.text;\n      span.className = t.completed ? "completed" : "";\n\n      const deleteBtn = document.createElement("button");\n      deleteBtn.type = "button";\n      deleteBtn.textContent = "✕";\n      deleteBtn.className = "todo-delete";\n      deleteBtn.setAttribute("aria-label", "Delete todo");\n      deleteBtn.addEventListener("click", () => remove(t.id));\n\n      li.appendChild(checkbox);\n      li.appendChild(span);\n      li.appendChild(deleteBtn);\n\n      list.appendChild(li);\n    });\n  }\n\n  function add(text) {\n    if (!text.trim()) return;\n    todos.push({ id: Date.now(), text: text.trim(), completed: false });\n    save();\n    render();\n    input.value = "";\n  }\n\n  function toggle(id) {\n    const todo = todos.find((t) => t.id === id);\n    if (!todo) return;\n    todo.completed = !todo.completed;\n    save();\n    render();\n  }\n\n  function remove(id) {\n    todos = todos.filter((t) => t.id !== id);\n    save();\n    render();\n  }\n\n  form.addEventListener("submit", (e) => {\n    e.preventDefault();\n    add(input.value);\n  });\n\n  document.addEventListener("DOMContentLoaded", load);\n})();\n
+document.addEventListener('DOMContentLoaded', () => {
+  const todoForm = document.getElementById('todoForm');
+  const todoInput = document.getElementById('todoInput');
+  const todoList = document.getElementById('todoList');
+  const STORAGE_KEY = 'todos';
+
+  function loadTodos() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    try {
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      localStorage.removeItem(STORAGE_KEY);
+      return [];
+    }
+  }
+
+  function saveTodos(todos) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+  }
+
+  function render() {
+    const todos = loadTodos();
+    todoList.innerHTML = '';
+    todos.forEach((t, i) => {
+      const li = document.createElement('li');
+      li.dataset.index = i;
+      li.className = t.completed ? 'completed' : '';
+      const span = document.createElement('span');
+      span.textContent = t.text;
+      span.addEventListener('click', () => toggleTodo(i));
+      const delBtn = document.createElement('button');
+      delBtn.textContent = '×';
+      delBtn.className = 'delete';
+      delBtn.addEventListener('click', () => deleteTodo(i));
+      li.append(span, delBtn);
+      todoList.append(li);
+    });
+  }
+
+  function addTodo(text) {
+    if (!text.trim()) return;
+    const todos = loadTodos();
+    todos.push({ text, completed: false });
+    saveTodos(todos);
+    render();
+  }
+
+  function toggleTodo(idx) {
+    const todos = loadTodos();
+    if (idx < 0 || idx >= todos.length) return;
+    todos[idx].completed = !todos[idx].completed;
+    saveTodos(todos);
+    render();
+  }
+
+  function deleteTodo(idx) {
+    const todos = loadTodos();
+    if (idx < 0 || idx >= todos.length) return;
+    todos.splice(idx, 1);
+    saveTodos(todos);
+    render();
+  }
+
+  todoForm.addEventListener('submit', e => {
+    e.preventDefault();
+    addTodo(todoInput.value);
+    todoInput.value = '';
+  });
+
+  render();
+});
