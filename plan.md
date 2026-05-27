@@ -309,3 +309,16 @@ The remediation tasks focus on resolving implementation defects and validation/e
 - [package.json] The package.json artifact (Artifact 20) does not match the expected structure from the remediation tasks. The expected structure should include only 'test' and 'build' scripts, but the current implementation includes additional scripts ('dev', 'start').: Update package.json to include only 'test' and 'build' scripts as per the remediation tasks.
 - [git_push] The git push operation failed due to workspace path validation policies, which is a blocking issue as per the remediation tasks. The repository remains unchanged.: Ensure that the git push operation is resolved or that the changes are committed locally as a fallback.
 
+---
+
+## Remediation Cycle 4 — Architect
+
+**Current overview:** This design addresses the QA blocking issue by ensuring all code changes are committed and pushed to the repository before proceeding. The todo app will be built as a single-page application with vanilla JavaScript, HTML, and CSS, leveraging local storage for persistence. The design includes a structured commit workflow to ensure all artifacts are properly version-controlled.
+
+### Remediation Tasks
+
+| ID | Specialty | Title | Depends On | Description |
+|---|---|---|---|---|
+| 6b8071a2 | frontend | Fix DOM Element IDs in index.html | - | Update index.html to use correct IDs ('todoForm', 'todoInput', 'todoList') as per remediation tasks. |
+| cf6bb763 | frontend | Align styles.css with HTML structure | - | Update styles.css to align with the HTML structure and functionality as per remediation tasks. |
+
