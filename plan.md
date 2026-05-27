@@ -336,3 +336,19 @@ The remediation tasks focus on resolving implementation defects and validation/e
 - [package.json] The package.json artifact (Artifact 20) contains additional scripts ('test', 'build') that are not part of the original package.json (Artifact 7). The original package.json should only include the 'test' and 'build' scripts as per the remediation tasks.: Ensure package.json adheres strictly to the expected structure with only 'test' and 'build' scripts as per the remediation tasks.
 - [git_push] The git push operation failed due to workspace path validation policies, which is a blocking issue as per the remediation tasks. The repository remains unchanged, preventing the validation of the final state of the application.: Ensure that the git push operation is resolved or that the changes are committed locally as a fallback to allow validation of the application state.
 
+---
+
+## Remediation Cycle 5 — Architect
+
+**Current overview:** This design addresses the QA blocking issue by ensuring all code changes are committed and pushed to the repository before proceeding. The todo app will be built as a single-page application with vanilla JavaScript, HTML, and CSS, leveraging local storage for persistence. The design includes a structured commit workflow to ensure all artifacts are properly version-controlled.
+
+### Remediation Tasks
+
+| ID | Specialty | Title | Depends On | Description |
+|---|---|---|---|---|
+| 3d638e12 | backend |  | - | Rewrite package.json to strict JSON format without comments. Include only 'test' and 'build' scripts. Ensure the file starts with { and includes the required scripts. |
+| ca28de9d | frontend |  | - | Update index.html to use correct DOM element IDs ('todo-input', 'new-todo', 'todo-list') as per the original structure. |
+| 6e20e5ed | frontend |  | - | Update styles.css to align with the original design and expected DOM structure. Ensure comprehensive styling for the expected DOM elements. |
+| 60d2661e | frontend |  | - | Update script.js to use correct DOM element IDs ('todo-input', 'new-todo', 'todo-list') as per the original index.html structure. |
+| 6441fa39 | ops |  | - | Commit all generated files to the repository locally due to git push constraints. |
+
