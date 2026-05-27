@@ -1,10 +1,14 @@
 {
   "name": "todo-app",
   "version": "1.0.0",
-  "private": true,
+  "description": "Minimal todo app",
+  "main": "index.js",
   "scripts": {
-    "dev": "pnpm dev",
-    "build": "pnpm build",
-    "start": "pnpm start"
-  }
+    "dev": "node index.js",
+    "start": "node index.js",
+    "test": "echo \"No tests\""
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {}
 }
